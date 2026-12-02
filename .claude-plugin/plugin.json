@@ -1,7 +1,7 @@
 {
   "name": "idea-to-diagram",
   "displayName": "Idea to Diagram",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turn a plain-language description into a checked diagram (flowchart, mind map, sequence, state, ER, Gantt, timeline or system design) with PNG/PDF export and a printable page.",
   "author": {
     "name": "Sandesh Jung Kunwar",
