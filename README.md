@@ -10,6 +10,15 @@ A Claude Code plugin that turns a description into a diagram: flowcharts, mind m
 
 On Claude Code older than 2.1.275, run `/plugin marketplace add sandeshjung/idea-to-diagram` first, then `/plugin install idea-to-diagram@sandeshjung-tools`.
 
+Or install it as a skill with [`skills`](https://skills.sh) from your terminal:
+
+```bash
+npx skills add sandeshjung/idea-to-diagram          # this project
+npx skills add sandeshjung/idea-to-diagram -g       # all projects
+```
+
+It asks which agents to install for. It's tested with Claude Code only.
+
 ## How to use
 
 Type `/idea-to-diagram` followed by what you want:
