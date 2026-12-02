@@ -2,6 +2,8 @@
 
 A Claude Code plugin that turns a description into a diagram: flowcharts, mind maps, sequence, state and ER diagrams, Gantt charts, timelines and system designs. You get a PNG, a PDF and a page in your browser with print and download buttons.
 
+![Typing /idea-to-diagram in Claude Code and getting the diagram page](examples/demo.gif)
+
 ## Install
 
 ```
