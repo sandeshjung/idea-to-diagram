@@ -10,7 +10,7 @@
       "name": "idea-to-diagram",
       "source": "./",
       "description": "Turn a plain-language description into a checked diagram (flowchart, mind map, sequence, state, ER, Gantt, timeline or system design) with PNG/PDF export and a printable page.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
