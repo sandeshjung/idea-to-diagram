@@ -1,0 +1,29 @@
+---
+title: "Troubleshooting: laptop won't turn on"
+---
+%% title: Laptop won't turn on
+flowchart TD
+    start(["Laptop won't turn on"]):::term
+    a1["1 Plug in charger, wait 15 min"] --> a2{"Any light, fan or sound?"}
+    start --> a1
+    a2 -- "No: no sign of power" --> b1["2 Try another outlet and charger"]
+    b1 --> b2{"Charging light on?"}
+    b2 -- "No" --> b3["3 Unplug, hold power 30 s, replug"]
+    b2 -- "Yes" --> b4["Wait 10 min, press power"]
+    b3 --> b5{"Powers on?"}
+    b4 --> b5
+    a2 -- "Yes: lights or fan" --> c1["4 Unplug everything: USB, dock, SD card"]
+    c1 --> c2{"Screen shows anything?"}
+    c2 -- "Blank" --> c3["5 Plug into external monitor or TV"]
+    c3 --> c4{"Picture on monitor?"}
+    c4 -- "Yes" --> c5["Screen or cable fault"]
+    c4 -- "No" --> fix
+    c2 -- "Logo or error message" --> d1["6 Force restart, then try Safe Mode or Recovery"]
+    d1 --> d2{"Windows or macOS loads?"}
+    b5 -- "Yes" --> ok(["Fixed: back up your files"]):::term
+    b5 -- "No" --> fix(["Get it repaired or call support"]):::term
+    d2 -- "Yes" --> ok
+    d2 -- "No" --> fix
+    c5 --> fix
+    w1["Watch out: swollen battery or burning smell, stop and get it repaired"]:::warn --- b3
+    w2["Watch out: don't open the case if it is under warranty"]:::warn --- fix

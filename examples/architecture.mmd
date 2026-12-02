@@ -1,0 +1,27 @@
+---
+title: "Architecture: booking app"
+---
+flowchart LR
+    subgraph C["Clients"]
+        web(["Member web app"])
+    end
+    subgraph B["Backend"]
+        direction TB
+        api["API server"]
+        jobs["Scheduled jobs"]
+    end
+    subgraph DATA["Data"]
+        db[("Postgres")]
+    end
+    subgraph X["External services"]
+        direction TB
+        pay["Stripe"]:::muted
+        mail["Email service"]:::muted
+    end
+    web -- "HTTPS / JSON" --> api
+    api -- "SQL" --> db
+    jobs -- "SQL" --> db
+    db ~~~ pay
+    api -- "create checkout" --> pay
+    pay -- "webhook" --> api
+    jobs -- "reminders" --> mail

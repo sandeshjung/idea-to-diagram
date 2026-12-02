@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: yoga-studio-booking-design
+expected_outcome: |
+  A right-sized system design (simple monolith-style architecture, managed database, payment provider) with an architecture diagram, key flow such as booking/waitlist, data model, and no over-engineered components like Kafka or microservices.

@@ -1,0 +1,17 @@
+---
+title: "Backpropagation on f(x, y, z) = (x + y) · z"
+---
+%% title: Backpropagation on f(x, y, z) = (x + y) · z
+flowchart LR
+    subgraph IN["Inputs"]
+        direction TB
+        x(["x<br/>value = −2<br/>∂f/∂x = −4"]):::param
+        y(["y<br/>value = 5<br/>∂f/∂y = −4"]):::param
+        z(["z<br/>value = −4<br/>∂f/∂z = 3"]):::param
+    end
+    q["q = x + y<br/>value = 3<br/>∂f/∂q = −4"]
+    f["f = q · z<br/>value = −12<br/>∂f/∂f = 1"]:::key
+    x -- "∂q/∂x = 1" --> q
+    y -- "∂q/∂y = 1" --> q
+    q -- "∂f/∂q = z = −4" --> f
+    z -- "∂f/∂z = q = 3" --> f

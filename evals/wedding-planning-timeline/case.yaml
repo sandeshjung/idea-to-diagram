@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: wedding-planning-timeline
+expected_outcome: |
+  A time-based diagram (Gantt or timeline) mapping wedding tasks to months between December 2026 and September 2027, in plain language, delivered as something viewable and downloadable.

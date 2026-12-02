@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: brand-colour-support-flow
+expected_outcome: |
+  A flowchart of the support ticket process styled with the brand colour #0B5FFF and red problem/escalation paths, readable text contrast, rendering correctly.

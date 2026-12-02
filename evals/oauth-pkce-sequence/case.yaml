@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: oauth-pkce-sequence
+expected_outcome: |
+  A correct, rendering sequence diagram of the OAuth 2.0 authorization code + PKCE flow including the special-character-heavy URLs and parameters, the state-mismatch and invalid code_verifier error branches, and session end/logout.

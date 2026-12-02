@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: url-shortener-interview
+expected_outcome: |
+  An interview-style design with explicit back-of-envelope estimates, architecture and sequence diagrams, key generation strategy, caching, scaling discussion, and likely follow-up questions.
