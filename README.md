@@ -1,6 +1,6 @@
 # idea-to-diagram
 
-A Claude Code plugin that turns a description into a diagram: flowcharts, mind maps, sequence, state and ER diagrams, Gantt charts, timelines and system designs. You get a PNG, a PDF and a page in your browser with print and download buttons.
+A Claude Code plugin that turns a description, or the code in your project, into a diagram: flowcharts, mind maps, sequence, state and ER diagrams, Gantt charts, timelines and system designs. You get a PNG, a PDF and a page in your browser with print and download buttons.
 
 ![Typing /idea-to-diagram in Claude Code and getting the diagram page](examples/demo.gif)
 
@@ -30,6 +30,7 @@ Type `/idea-to-diagram` followed by what you want:
 /idea-to-diagram create a diagram for backpropagation on a simple algebraic function
 /idea-to-diagram show me the steps to apply for an Erasmus Mundus scholarship
 /idea-to-diagram design a booking app for a yoga studio
+/idea-to-diagram how does this project work? (run inside any repo)
 /idea-to-diagram make a month-by-month plan for my wedding, I want to print it
 ```
 
@@ -50,7 +51,7 @@ You can also just ask in plain words ("map out…", "walk me through…") and Cl
 - The page loads Mermaid from cdn.jsdelivr.net, and "Edit online" puts the diagram in a mermaid.live link. Skip that button for anything confidential.
 - Tested on macOS with Claude Code.
 
-A script-free edition for Anthropic's plugin directory lives in [`lite/`](lite/).
+A script-free edition for Anthropic's plugin directory lives on the [`lite` branch](https://github.com/sandeshjung/idea-to-diagram/tree/lite).
 
 ## License
 

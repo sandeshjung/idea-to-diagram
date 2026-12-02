@@ -3,14 +3,14 @@ name: idea-to-diagram
 description: >-
   Use when the person would understand or share something better as a picture of boxes and arrows: a process,
   plan, decision logic, structure, timeline, schedule, data model or system architecture. This includes
-  explaining a concept, algorithm or maths/ML idea visually (computational graphs, backprop and chain rule,
-  training loops, worked examples with numbers) when someone says they learn visually or asks to "show", "walk
-  me through", "map out" or "draw" it; designing an app or service; system design interview answers;
-  step-by-step guides to applying for something (visa, university, scholarship); and week-by-week or
-  month-by-month plans to see, print or tick off. Produces verified flowchart, mind map, sequence, state, ER,
-  Gantt or timeline diagrams with printable PNG/PDF, and researches current rules for real-world processes.
-  Works even if "diagram" is never said. Do not use for plotting numeric data (bar/line charts, matplotlib),
-  spreadsheets, UI/CSS bugs, data analysis, or reviewing an existing design doc.
+  explaining a concept, algorithm or maths/ML idea visually (computational graphs, backprop, training loops,
+  worked examples) when someone asks to "show", "walk me through", "map out" or "draw" it; designing an app or
+  service; system design interview answers; showing how an existing codebase or repo works (architecture,
+  request flow, data model, onboarding); step-by-step guides to applying for something (visa, university,
+  scholarship); and week-by-week or month-by-month plans to print. Produces checked flowchart, mind map,
+  sequence, state, ER, Gantt or timeline diagrams with printable PNG/PDF, and researches current rules for
+  real-world processes. Works even if "diagram" is never said. Not for numeric charts (bar/line, matplotlib),
+  spreadsheets, UI/CSS bugs, data analysis, or reviewing a design doc.
 ---
 
 # Idea → Diagram
@@ -21,8 +21,9 @@ There are two modes:
 
 - **Diagram mode:** a process, decision, plan, concept, timeline, relationship or structure → one well-chosen diagram (sometimes two) plus a short explanation.
 - **System design mode:** "design / architect / build a system for X" → a right-sized design document with several diagrams.
+- **Codebase mode:** "how does this repo / project / feature work", "draw the architecture of this code" → diagrams of what the existing code actually does, drawn from the files.
 
-Pick the mode from the request. If someone asks to "design an app" but clearly wants a picture of the user flow (not the technical architecture), use diagram mode. If unsure, ask one short question; otherwise just pick and say which you picked.
+Pick the mode from the request. Designing something new is system design mode; explaining code that already exists is codebase mode. If someone asks to "design an app" but clearly wants a picture of the user flow (not the technical architecture), use diagram mode. If unsure, ask one short question; otherwise just pick and say which you picked.
 
 ---
 
@@ -165,6 +166,20 @@ Prefer naming *kinds* of components ("managed Postgres", "object storage", "mess
 Check and deliver exactly as in diagram mode (steps 5–6): `.mmd` files, `render.py --check` until clean, then the page and exports. Put the full write-up in a `design.md` beside them. Without files, use Markdown with mermaid code blocks.
 
 If the design depends on a specific external service's limits or pricing that matter to the decision (e.g. free-tier quotas, API rate limits), check them with web search when available and note the date. Otherwise, mark them as approximate.
+
+---
+
+## Codebase mode
+
+**Read `references/codebase.md` first** and follow it. In short:
+
+1. **Explore before drawing.** Survey the README, file tree, manifests, run config (`docker-compose`, `Dockerfile`, deploy files) and `.env.example`, then find the entry points and trace their connections with grep. Write the connections down as a list before writing any Mermaid.
+2. **Draw only what the code shows.** Every box names its file or folder on a second line, arrows carry real routes or function names, and anything you didn't confirm is marked "(inferred)". Never add the cache, queue or load balancer a system "usually" has.
+3. **Usually two diagrams:** an architecture overview (`references/layouts.md` §7) and one main request or command flow as a sequence diagram (§8), plus an ER diagram if there are data models. Keep the overview to about 15 boxes; big repos get an overview plus one diagram per module.
+4. **Stamp each diagram** with the commit and date it was drawn from, save into `docs/diagrams/` (or `diagrams/`), and check and deliver as in diagram mode (steps 5–6).
+5. **In the reply**, add a "Box → code" table, what you left out, and what's inferred.
+
+Don't read or display secret values from `.env` files; variable names are enough.
 
 ---
 

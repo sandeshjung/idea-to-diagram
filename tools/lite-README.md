@@ -12,6 +12,7 @@ Install it from the plugin directory (`/plugin`), then type `/idea-to-diagram` f
 /idea-to-diagram create a flowchart of how a customer orders a cake from my bakery
 /idea-to-diagram create a diagram for backpropagation on a simple algebraic function
 /idea-to-diagram design a booking app for a yoga studio
+/idea-to-diagram how does this project work? (run inside any repo)
 ```
 
 Or just ask in plain words ("map out…", "walk me through…").

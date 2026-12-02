@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the script-free edition in lite/ from the full skill.
+"""Build the script-free edition from the full skill, and optionally publish it to the `lite` branch.
 
 Anthropic's plugin directory accepts no scripts from unverified publishers, so lite/ holds only
 Markdown, JSON and images. This script regenerates the parts of lite/ that come from the full
@@ -7,17 +7,25 @@ version (SKILL.md with its checking and delivery steps swapped, reference files,
 template, the theme JSON, licence and icon), so the two editions stay in step. Only
 lite/README.md is written by hand.
 
-Run from anywhere:  python3 tools/build_lite.py
+The edition is built into build/lite/ (not tracked on main, so the full skill never contains a
+second SKILL.md) and published as the root of the `lite` branch, which is what gets submitted to
+the directory. lite/README.md lives in tools/lite-README.md.
+
+  python3 tools/build_lite.py              build into build/lite/
+  python3 tools/build_lite.py --publish    build, then commit and push it to the lite branch
 """
 from __future__ import annotations
 
 import importlib.util
 import json
 import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LITE = ROOT / "lite"
+LITE = ROOT / "build" / "lite"
 SKILL = LITE / "skills" / "idea-to-diagram"
 
 spec = importlib.util.spec_from_file_location("render", ROOT / "scripts" / "render.py")
@@ -91,8 +99,8 @@ Either way, also show the Mermaid code in the reply (unless it's long and files 
 
 SKILL_REPLACE = [
     ("Gantt or timeline diagrams with printable PNG/PDF, and researches",
-     "Gantt or timeline diagrams on a printable page with PNG download, and researches"),
-    ("Produces verified flowchart", "Produces checked flowchart"),
+     "Gantt or timeline diagrams on a printable page, and researches"),
+    ("check and deliver as in diagram mode (steps 5–6).", "check and deliver as in diagram mode (steps 5–6)."),
     ("`render.py` applies it automatically, so **write no colours, themes or `classDef`s yourself**. To mark meaning, use the five standard box styles by name (`:::term`, `:::key`, `:::param`, `:::warn`, `:::muted`; see `references/layouts.md`), and `render.py` adds their definitions.",
      "The page template applies it automatically, so **write no colours or themes yourself**. To mark meaning, use the five standard box styles by name (`:::term`, `:::key`, `:::param`, `:::warn`, `:::muted`; see `references/layouts.md`), and end each flowchart or state diagram with the house `classDef` lines for the styles it uses (listed in `references/layouts.md`), so image exports match the page."),
     ("`render.py` then leaves that diagram's look alone", "The page then leaves that diagram's look alone"),
@@ -287,7 +295,39 @@ def main() -> None:
     lite["description"] = ("Turn a plain-language description into a diagram (flowchart, mind map, sequence, "
                            "state, ER, Gantt, timeline or system design) on a printable page with PNG and SVG download.")
     (LITE / ".claude-plugin" / "plugin.json").write_text(json.dumps(lite, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    shutil.copy(ROOT / "tools" / "lite-README.md", LITE / "README.md")
     print(f"Built {LITE.relative_to(ROOT)}/ from the full skill (Mermaid {render.MERMAID_VERSION}).")
+    if "--publish" in sys.argv:
+        publish()
+
+
+def git(*args, cwd=ROOT, check=True):
+    return subprocess.run(["git", *args], cwd=cwd, check=check, capture_output=True, text=True)
+
+
+def publish() -> None:
+    head = git("rev-parse", "--short", "HEAD").stdout.strip()
+    with tempfile.TemporaryDirectory() as tmp:
+        wt = Path(tmp) / "lite"
+        git("fetch", "origin", "lite", check=False)
+        if git("rev-parse", "--verify", "origin/lite", check=False).returncode == 0:
+            git("worktree", "add", "-B", "lite", str(wt), "origin/lite")
+        else:
+            git("worktree", "add", "--orphan", "-b", "lite", str(wt))
+        try:
+            for item in wt.iterdir():
+                if item.name != ".git":
+                    shutil.rmtree(item) if item.is_dir() else item.unlink()
+            shutil.copytree(LITE, wt, dirs_exist_ok=True)
+            git("add", "-A", cwd=wt)
+            if git("diff", "--cached", "--quiet", cwd=wt, check=False).returncode == 0:
+                print("lite branch already up to date.")
+                return
+            git("commit", "-m", f"Lite edition built from main @ {head}", cwd=wt)
+            git("push", "origin", "lite", cwd=wt)
+            print(f"Published the lite branch from main @ {head}.")
+        finally:
+            git("worktree", "remove", "--force", str(wt), check=False)
 
 
 if __name__ == "__main__":
