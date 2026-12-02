@@ -38,30 +38,43 @@ For system design questions ("design a booking app for a yoga studio") you get a
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code).
+You need [Claude Code](https://claude.com/claude-code). Inside Claude Code, run:
+
+```
+/plugin install idea-to-diagram --marketplace sandeshjung/idea-to-diagram
+```
+
+On a Claude Code version older than 2.1.275, add the marketplace first and then install:
+
+```
+/plugin marketplace add sandeshjung/idea-to-diagram
+/plugin install idea-to-diagram@sandeshjung-tools
+```
+
+You can also skip the plugin system and clone it as a plain skill:
 
 ```bash
 git clone https://github.com/sandeshjung/idea-to-diagram ~/.claude/skills/idea-to-diagram
 ```
 
-Claude picks the skill up the next time you start it. To use it in one project only, clone it into that project's `.claude/skills/` folder instead.
+Clone it into a project's `.claude/skills/` folder instead if you only want it in that project.
 
 ### The renderer
 
 Checking diagrams and exporting PNG/PDF need Mermaid CLI, which runs on Node.js. You don't have to set this up yourself. The first time the skill needs it, Claude will:
 
-- install it into the skill's own folder if you already have Node.js (about 450 MB, plus about 200 MB for a headless browser if you don't have Chrome or Edge), or
-- if you don't have Node.js, still give you the diagram as a web page, then offer to install a private copy of Node.js in the skill folder (about 160 MB more) or tell you the command for your system.
+- install it if you already have Node.js (about 450 MB, plus about 200 MB for a headless browser if you don't have Chrome or Edge), or
+- if you don't have Node.js, still give you the diagram as a web page, then offer to install a private copy of Node.js next to the renderer (about 160 MB more) or tell you the command for your system.
 
 To set it up ahead of time:
 
 ```bash
-bash ~/.claude/skills/idea-to-diagram/scripts/setup_renderer.sh             # if you have Node.js
-bash ~/.claude/skills/idea-to-diagram/scripts/setup_renderer.sh --with-node # if you don't
-bash ~/.claude/skills/idea-to-diagram/scripts/setup_renderer.sh --check     # see what's installed
+bash scripts/setup_renderer.sh             # if you have Node.js
+bash scripts/setup_renderer.sh --with-node # if you don't
+bash scripts/setup_renderer.sh --check     # see what's installed
 ```
 
-Everything goes into `.renderer/` inside the skill folder. Delete that folder to remove it.
+Run these from the skill folder. Everything goes into `~/.cache/idea-to-diagram/` (`%LOCALAPPDATA%\idea-to-diagram` on Windows), so updating the plugin doesn't throw it away. Delete that folder to remove it. Set `IDEA_TO_DIAGRAM_HOME` if you want it somewhere else.
 
 ## Using the script directly
 
@@ -83,7 +96,7 @@ Exit codes: 0 ok, 1 a diagram has errors, 2 bad input, 3 renderer not installed.
 
 ## Limitations
 
-This is version 0.1.
+This is version 0.2.
 
 - I've only tested it on macOS with Claude Code. Linux should work. Windows and Claude.ai haven't been tried; without a shell the skill falls back to plain Mermaid code blocks, with no checking and no image files.
 - Researched facts can be wrong or go out of date. The diagram says which page it read and when, but check the official source before acting on it, especially for visas, admissions and anything with a fee.
@@ -98,6 +111,7 @@ Versions are pinned (Mermaid CLI 12.2.0, Mermaid 12.4.0) so an upstream release 
 ## What's in the repo
 
 ```
+.claude-plugin/          plugin and marketplace manifests, icon
 SKILL.md                 instructions Claude follows
 references/
   layouts.md             house style and per-field layout templates

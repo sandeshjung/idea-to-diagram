@@ -1,0 +1,23 @@
+{
+  "name": "idea-to-diagram",
+  "displayName": "Idea to Diagram",
+  "version": "0.2.0",
+  "description": "Turn a plain-language description into a checked diagram (flowchart, mind map, sequence, state, ER, Gantt, timeline or system design) with PNG/PDF export and a printable page.",
+  "author": {
+    "name": "Sandesh Jung Kunwar",
+    "url": "https://github.com/sandeshjung"
+  },
+  "homepage": "https://github.com/sandeshjung/idea-to-diagram",
+  "repository": "https://github.com/sandeshjung/idea-to-diagram",
+  "license": "MIT",
+  "keywords": [
+    "diagram",
+    "flowchart",
+    "mermaid",
+    "system-design",
+    "visualization"
+  ],
+  "skills": [
+    "."
+  ]
+}

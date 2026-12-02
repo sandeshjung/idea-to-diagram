@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# One-time install of the Mermaid renderer (Mermaid CLI) into <skill>/.renderer/.
+# One-time install of the Mermaid renderer (Mermaid CLI) into ~/.cache/idea-to-diagram/renderer/
+# (%LOCALAPPDATA%\idea-to-diagram\renderer on Windows; set IDEA_TO_DIAGRAM_HOME to choose another place).
+# It lives outside the skill folder so updating the skill or plugin doesn't delete it.
 # Downloads Mermaid CLI (about 450 MB on disk), plus a headless browser (about 200 MB) only if
 # Chrome, Chromium or Edge isn't installed. render.py finds it there
-# automatically. To remove everything later, delete the .renderer folder.
+# automatically. To remove everything later, delete that folder.
 #
 #   bash setup_renderer.sh               install the renderer (needs Node.js 18+)
-#   bash setup_renderer.sh --with-node   also download Node.js LTS (about 50 MB download, 160 MB on disk) into .renderer/node
+#   bash setup_renderer.sh --with-node   also download Node.js LTS (about 50 MB download, 160 MB on disk) into the renderer folder
 #                                        if it's missing. No admin rights needed.
-# Everything (Node.js, Mermaid CLI, headless browser) goes inside .renderer; nothing else is changed.
+# Everything (Node.js, Mermaid CLI, headless browser) goes inside that folder; nothing else is changed.
 #   bash setup_renderer.sh --check       only report what's installed, change nothing
 #   bash setup_renderer.sh --force       install the tested renderer version even if mmdc is on PATH
 #
@@ -18,7 +20,11 @@ MMDC_VERSION="12.2.0"   # bundles Mermaid 12.4.0, the version render.py loads in
 NODE_LINE="latest-v26.x" # Node.js LTS line
 
 SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$SKILL_DIR/.renderer"
+if [ -n "${IDEA_TO_DIAGRAM_HOME:-}" ]; then HOME_DIR="$IDEA_TO_DIAGRAM_HOME"
+elif [ -n "${LOCALAPPDATA:-}" ]; then HOME_DIR="$LOCALAPPDATA/idea-to-diagram"
+else HOME_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/idea-to-diagram"; fi
+DEST="$HOME_DIR/renderer"
+LEGACY="$SKILL_DIR/.renderer"   # where versions before 0.2 installed it
 WITH_NODE=0; FORCE=0; CHECK=0
 for a in "$@"; do
   case "$a" in
@@ -45,11 +51,15 @@ node_hint() {
 if [ "$CHECK" = 1 ]; then
   if command -v node >/dev/null 2>&1; then echo "Node.js: $(node --version) ($(command -v node))"; else echo "Node.js: missing"; fi
   if [ -x "$DEST/node_modules/.bin/mmdc" ]; then echo "Renderer: installed in $DEST"
+  elif [ -x "$LEGACY/node_modules/.bin/mmdc" ]; then echo "Renderer: installed in $LEGACY (older location)"
   elif command -v mmdc >/dev/null 2>&1; then echo "Renderer: on PATH ($(command -v mmdc))"
   else echo "Renderer: missing"; fi
   exit 0
 fi
 
+if [ "$FORCE" = 0 ] && [ -x "$LEGACY/node_modules/.bin/mmdc" ]; then
+  echo "Renderer already installed (older location): $LEGACY"; exit 0
+fi
 if [ "$FORCE" = 0 ] && [ -x "$DEST/node_modules/.bin/mmdc" ]; then
   echo "Renderer already installed: $DEST/node_modules/.bin/mmdc"; exit 0
 fi

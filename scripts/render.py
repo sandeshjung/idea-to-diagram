@@ -14,7 +14,7 @@ What it produces:
   * Image files (with --export): <name>.png / .svg / .pdf next to the HTML page.
 
 --check and --export need the Mermaid renderer (Mermaid CLI, "mmdc"). It is found on PATH,
-in $MMDC, in <skill>/.renderer/ (install there with scripts/setup_renderer.sh), or on PATH.
+in $MMDC, in ~/.cache/idea-to-diagram/renderer/ (install there with scripts/setup_renderer.sh), or on PATH.
 If it isn't available these steps exit with code 3 and say so, and the HTML page is still written.
 
 Exit codes: 0 ok · 1 a diagram has errors · 2 bad input · 3 renderer not available.
@@ -44,7 +44,21 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 MERMAID_VERSION = "12.4.0"
 MERMAID_ESM = f"https://cdn.jsdelivr.net/npm/mermaid@{MERMAID_VERSION}/dist/mermaid.esm.min.mjs"
 MERMAID_UMD = f"https://cdn.jsdelivr.net/npm/mermaid@{MERMAID_VERSION}/dist/mermaid.min.js"
-CACHE_DIR = SKILL_DIR / ".cache"
+
+
+def data_home() -> Path:
+    """Where the renderer and caches live. Outside the skill folder, so plugin updates don't wipe them."""
+    if os.environ.get("IDEA_TO_DIAGRAM_HOME"):
+        return Path(os.environ["IDEA_TO_DIAGRAM_HOME"]).expanduser()
+    if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
+        return Path(os.environ["LOCALAPPDATA"]) / "idea-to-diagram"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "idea-to-diagram"
+
+
+DATA_HOME = data_home()
+CACHE_DIR = DATA_HOME / "cache"
+# Renderer installs, newest location first. <skill>/.renderer is where versions before 0.2 put it.
+RENDERER_DIRS = [DATA_HOME / "renderer", SKILL_DIR / ".renderer"]
 FENCE_RE = re.compile(r"```mermaid[ \t]*\n(.*?)```", re.DOTALL)
 TITLE_COMMENT_RE = re.compile(r"^\s*%%\s*title\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 THEMES = ("mono", "default", "neutral", "dark", "forest", "base")
@@ -196,8 +210,9 @@ def load_diagrams(paths: list[Path]) -> list[dict]:
 
 def find_mmdc() -> str | None:
     # The skill's own pinned install comes before any mmdc on PATH, which may be another version.
-    candidates = [os.environ.get("MMDC"), str(SKILL_DIR / ".renderer" / "node_modules" / ".bin" / "mmdc"),
-                  shutil.which("mmdc")]
+    candidates = [os.environ.get("MMDC")]
+    candidates += [str(d / "node_modules" / ".bin" / "mmdc") for d in RENDERER_DIRS]
+    candidates.append(shutil.which("mmdc"))
     for c in candidates:
         if c and Path(c).exists():
             return c
@@ -223,10 +238,11 @@ class Renderer:
         if self.puppeteer_cfg:
             cmd += ["-p", self.puppeteer_cfg]
         env = os.environ.copy()
-        local_node = SKILL_DIR / ".renderer" / "node" / "bin"
+        base = Path(self.mmdc).resolve().parent.parent.parent  # <renderer>/node_modules/.bin/mmdc
+        local_node = base / "node" / "bin"
         if local_node.is_dir():  # Node.js installed by setup_renderer.sh --with-node
             env["PATH"] = str(local_node) + os.pathsep + env.get("PATH", "")
-        browsers = SKILL_DIR / ".renderer" / "browsers"
+        browsers = base / "browsers"
         if browsers.is_dir() and "PUPPETEER_CACHE_DIR" not in env:  # browser downloaded by setup_renderer.sh
             env["PUPPETEER_CACHE_DIR"] = str(browsers)
         return subprocess.run(cmd, capture_output=True, text=True, timeout=180, env=env)
