@@ -59,6 +59,15 @@ git clone https://github.com/sandeshjung/idea-to-diagram ~/.claude/skills/idea-t
 
 Clone it into a project's `.claude/skills/` folder instead if you only want it in that project.
 
+### Two editions
+
+This repo holds two versions of the same skill:
+
+- The **full edition** (repo root, installed by the commands above) includes `render.py` and a renderer that checks every diagram and writes PNG and PDF files for you.
+- The **lite edition** ([`lite/`](lite/)) has no scripts, which is what Anthropic's plugin directory requires from publishers who aren't verified. It builds the same page from a template and checks diagrams with Chrome, Chromium or Edge if one is installed. Use one edition or the other, not both.
+
+Edit the full edition only. `python3 tools/build_lite.py` regenerates `lite/` from it (only `lite/README.md` is written by hand).
+
 ### The renderer
 
 Checking diagrams and exporting PNG/PDF need Mermaid CLI, which runs on Node.js. You don't have to set this up yourself. The first time the skill needs it, Claude will:
@@ -128,6 +137,8 @@ Nothing is sent anywhere else, and there is no tracking.
 
 ```
 .claude-plugin/          plugin and marketplace manifests, icon
+lite/                    script-free edition for Anthropic's plugin directory
+tools/build_lite.py      regenerates lite/ from the full edition
 SKILL.md                 instructions Claude follows
 references/
   layouts.md             house style and per-field layout templates
