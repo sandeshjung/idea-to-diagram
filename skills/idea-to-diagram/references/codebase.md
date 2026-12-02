@@ -85,8 +85,8 @@ Pick two or three. Don't draw all of them.
 
 ## 8. Stamp, save and explain
 
-- **Stamp every diagram** with what it was drawn from, the same way researched diagrams carry a source: a `:::muted` box (flowcharts) or the title (sequence, ER): `src["Source: repo @ 3f1c824 · 2 Dec 2026<br/>Drawn from code; may change"]:::muted`. Get the commit with `git rev-parse --short HEAD` (skip it if it's not a git repo). Keep it to exactly those two short lines with the `<br/>`, or it wraps into a tall, narrow box.
-- **Where to save**: in `docs/diagrams/` if the repo has a `docs/` folder, otherwise `diagrams/` at the repo root. Tell the person where, and don't commit anything unless they ask.
+- **Stamp every diagram** with what it was drawn from, the same way researched diagrams carry a source: a `:::muted` box (flowcharts) or the title (sequence, ER): `src["Drawn from code @ 3f1c824<br/>2 Dec 2026"]:::muted`. Get the commit with `git rev-parse --short HEAD` (skip it if it's not a git repo). Keep it to exactly those two short lines with the `<br/>`, or it wraps into a tall, narrow box.
+- **Where to save**: in `docs/diagrams/` if the repo's `docs/` folder holds documentation, otherwise `diagrams/` at the repo root. Some projects keep data in `docs/` (policy files for RAG, fixtures, a static site); don't add files there. Tell the person where, and don't commit anything unless they ask.
 - **The reply** adds three things to the usual explanation:
   - a short **"Box → code"** table so they can find each part (box name, file or folder);
   - **Not shown**: what you left out on purpose (tests, helpers, admin scripts) and anything declared but unused;

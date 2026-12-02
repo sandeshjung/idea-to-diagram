@@ -1,7 +1,7 @@
 {
   "name": "idea-to-diagram",
   "displayName": "Idea to Diagram",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turn a plain-language description into a diagram (flowchart, mind map, sequence, state, ER, Gantt, timeline or system design) on a printable page with PNG and SVG download.",
   "author": {
     "name": "Sandesh Jung Kunwar",

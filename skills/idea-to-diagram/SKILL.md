@@ -178,7 +178,7 @@ If the design depends on a specific external service's limits or pricing that ma
 1. **Explore before drawing.** Survey the README, file tree, manifests, run config (`docker-compose`, `Dockerfile`, deploy files) and `.env.example`, then find the entry points and trace their connections with grep. Write the connections down as a list before writing any Mermaid.
 2. **Draw only what the code shows.** Every box names its file or folder on a second line, arrows carry real routes or function names, and anything you didn't confirm is marked "(inferred)". Never add the cache, queue or load balancer a system "usually" has.
 3. **Usually two diagrams:** an architecture overview (`references/layouts.md` §7) and one main request or command flow as a sequence diagram (§8), plus an ER diagram if there are data models. Keep the overview to about 15 boxes; big repos get an overview plus one diagram per module.
-4. **Stamp each diagram** with the commit and date it was drawn from, save into `docs/diagrams/` (or `diagrams/`), and check and deliver as in diagram mode (steps 5–6).
+4. **Stamp each diagram** with the commit and date it was drawn from, save into `docs/diagrams/` (or `diagrams/` if `docs/` holds data rather than documentation), and check and deliver as in diagram mode (steps 5–6).
 5. **In the reply**, add a "Box → code" table, what you left out, and what's inferred.
 
 Don't read or display secret values from `.env` files; variable names are enough.
