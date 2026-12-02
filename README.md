@@ -108,6 +108,22 @@ This is version 0.2.
 
 Versions are pinned (Mermaid CLI 12.2.0, Mermaid 12.4.0) so an upstream release won't change how diagrams look without warning.
 
+## Network access
+
+The skill and its scripts only reach these places:
+
+| When | Where | Why |
+|---|---|---|
+| Setting up the renderer | registry.npmjs.org | Mermaid CLI 12.2.0 and its packages |
+| Setting up, if Chrome/Edge isn't installed | storage.googleapis.com (Chrome for Testing) | headless browser for drawing images |
+| Setting up with `--with-node` | nodejs.org | Node.js LTS, checked against the official SHA-256 sums |
+| Opening the HTML page without `--offline` | cdn.jsdelivr.net | Mermaid 12.4.0 library |
+| `--offline` (first use) | cdn.jsdelivr.net | the same library, cached in `~/.cache/idea-to-diagram/cache` |
+| Clicking "Edit online" | mermaid.live | the diagram code travels inside the link |
+| Researching a real-world process | whatever sites Claude searches | official pages for dates and rules, using Claude's own web tools |
+
+Nothing is sent anywhere else, and there is no tracking.
+
 ## What's in the repo
 
 ```
